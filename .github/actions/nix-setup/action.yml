@@ -12,6 +12,6 @@ runs:
     - if: ${{ fromJSON(inputs.reclaim) }}
       uses: Malix-Labs/GitHub-Action_Nix-Reclaim@v2.0.0
     - uses: DeterminateSystems/nix-installer-action@v22
-    - uses: DeterminateSystems/magic-nix-cache-action@v14
+    - uses: Mic92/hestia@v3
       with:
-        use-flakehub: false
+        upstream-cache-filter: true
