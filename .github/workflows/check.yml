@@ -24,6 +24,9 @@ jobs:
   flake-check:
     name: "Flake Check"
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
     env:
       GITHUB_TOKEN: ${{ secrets.token || github.token }}
     steps:
