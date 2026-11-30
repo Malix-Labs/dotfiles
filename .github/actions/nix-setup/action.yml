@@ -24,5 +24,4 @@ runs:
         echo "names=${names:-cache.nixos.org-1}" >> "$GITHUB_OUTPUT"
     - uses: Mic92/hestia@v3
       with:
-        upstream-cache-filter: true
         upstream-cache-key-names: ${{ steps.upstream-keys.outputs.names }}
