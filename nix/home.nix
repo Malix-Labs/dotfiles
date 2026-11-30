@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  osConfig,
 
   pkgs,
   pkgs-unstable,
@@ -100,7 +101,7 @@ in
         pkg = glab;
         secrets.GITLAB_TOKEN = secretPath "gitlab_token";
       })
-      (withGithubToken pkgs.nix)
+      (withGithubToken osConfig.nix.package)
 
       forgejo-cli
       tea
