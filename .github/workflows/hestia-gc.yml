@@ -23,8 +23,4 @@ jobs:
     permissions:
       actions: write
     steps:
-      - uses: DeterminateSystems/nix-installer-action@v22
-      - name: "Run hestia gc"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: nix run github:Mic92/hestia/v3 -- gc
+      - uses: Mic92/hestia/gc@v3
