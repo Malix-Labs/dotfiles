@@ -15,9 +15,7 @@ jobs:
   toplevel:
     name: "Build Toplevel"
     runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
+    # Recommended, optional: grant `actions: read` in caller jobs for upfront Hestia pack verification.
     env:
       GITHUB_TOKEN: ${{ secrets.token || github.token }}
     steps:
