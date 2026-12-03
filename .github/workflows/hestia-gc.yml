@@ -23,8 +23,12 @@ jobs:
     permissions:
       actions: write
     steps:
-      - uses: DeterminateSystems/nix-installer-action@v22
-      - name: "Run hestia gc"
+      - name: "Download hestia v3.1.0"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: nix run github:Mic92/hestia/v3 -- gc
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v3.1.0 -R Mic92/hestia -p 'hestia-x86_64-linux' -D /tmp/hestia
+          chmod +x /tmp/hestia/hestia-x86_64-linux
+      - uses: Malix-Labs/hestia/gc@feat/gc-action
+        with:
+          binary: /tmp/hestia/hestia-x86_64-linux
