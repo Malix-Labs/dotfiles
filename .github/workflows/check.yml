@@ -21,8 +21,8 @@ on:
         required: false
 
 jobs:
-  flake-check:
-    name: "Flake Check"
+  check:
+    name: "Check"
     runs-on: ubuntu-latest
     # Recommended, optional: grant `actions: read` in caller jobs for upfront Hestia pack verification.
     env:
