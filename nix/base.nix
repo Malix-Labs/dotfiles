@@ -48,7 +48,10 @@ in
   _module.args = extraPkgs;
 
   services.userborn.enable = lib.mkDefault true;
-  zramSwap.enable = lib.mkDefault true;
+  zramSwap = {
+    enable = lib.mkDefault true;
+    memoryPercent = lib.mkDefault 100;
+  };
 
   boot = {
     tmp.useTmpfs = lib.mkDefault true;

@@ -37,7 +37,7 @@
               content = {
                 type = "swap";
                 discardPolicy = "both";
-                resumeDevice = true;
+                randomEncryption = true;
               };
             };
 
