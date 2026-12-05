@@ -16,7 +16,6 @@
   # Bootloader configured for portable USB (do not alter host motherboard NVRAM)
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 1;
-  boot.loader.timeout = 1;
 
   # Ensure user/group resolution works if directories need to be created during initial install
   system.activationScripts.createPersistentStorageDirs.deps = [
