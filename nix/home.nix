@@ -110,10 +110,9 @@ in
     ];
   };
 
-  xdg.configFile = mapSymlinks [ "zed" ];
-  home.file = mapSymlinks [
-    ".gemini/config"
-    ".gemini/antigravity-cli"
+  xdg.configFile = mapSymlinks [
+    "zed"
+    "antigravity"
   ];
 
   programs = {
