@@ -215,7 +215,14 @@ rec # to pass `nixConfig` as an argument
             '';
           };
 
-          devShells.default = config.pre-commit.devShell;
+          devShells.default = pkgs.mkShell {
+            inputsFrom = [ config.pre-commit.devShell ];
+            shellHook = ''
+              ${config.pre-commit.shellHook}
+              # Workaround for google-antigravity/antigravity-cli#2248
+              git update-index --skip-worktree symlinks/.gemini/config/config.json 2>/dev/null || true
+            '';
+          };
         };
 
       flake = {
