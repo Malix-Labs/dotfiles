@@ -200,19 +200,21 @@ rec # to pass `nixConfig` as an argument
 
           pre-commit.settings.hooks.treefmt.enable = true;
 
-          packages.flash-usb-remote = pkgs.writeShellApplication {
-            name = "flash-usb-remote";
-            runtimeInputs = with pkgs; [
-              rage
-              coreutils
-              util-linux
-              inputs'.disko.packages.disko-install
-            ];
-            text = ''
-              USB_HOSTNAME="''${USB_HOSTNAME:-${usbHostName}}" \
-              MASTER_KEY_PUB="''${MASTER_KEY_PUB:-${ssh.identities.master}}" \
-              exec ${./scripts/flash-usb-remote.bash} "$@"
-            '';
+          packages = pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+            flash-usb-remote = pkgs.writeShellApplication {
+              name = "flash-usb-remote";
+              runtimeInputs = with pkgs; [
+                rage
+                coreutils
+                util-linux
+                inputs'.disko.packages.disko-install
+              ];
+              text = ''
+                USB_HOSTNAME="''${USB_HOSTNAME:-${usbHostName}}" \
+                MASTER_KEY_PUB="''${MASTER_KEY_PUB:-${ssh.identities.master}}" \
+                exec ${./scripts/flash-usb-remote.bash} "$@"
+              '';
+            };
           };
 
           devShells.default = pkgs.mkShell {
