@@ -6,6 +6,11 @@ on:
       - main
   pull_request:
   workflow_call:
+    inputs:
+      runs-on:
+        description: "Runner label for the job"
+        type: string
+        default: "ubuntu-latest"
     secrets:
       token:
         description: "Optional auth token for external access"
@@ -14,7 +19,7 @@ on:
 jobs:
   toplevel:
     name: "Toplevel"
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on || 'ubuntu-latest' }}
     # Recommended, optional: grant `actions: read` in caller jobs for upfront Hestia pack verification.
     env:
       GITHUB_TOKEN: ${{ secrets.token || github.token }}

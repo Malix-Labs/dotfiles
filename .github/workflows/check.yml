@@ -7,6 +7,10 @@ on:
   pull_request:
   workflow_call:
     inputs:
+      runs-on:
+        description: "Runner label for the job"
+        type: string
+        default: "ubuntu-latest"
       working-directory:
         description: "Path to directory containing flake.nix"
         type: string
@@ -23,7 +27,7 @@ on:
 jobs:
   check:
     name: "Check"
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on || 'ubuntu-latest' }}
     # Recommended, optional: grant `actions: read` in caller jobs for upfront Hestia pack verification.
     env:
       GITHUB_TOKEN: ${{ secrets.token || github.token }}
@@ -31,14 +35,14 @@ jobs:
       - uses: actions/checkout@v7
       - uses: Malix-Labs/dotfiles/.github/actions/nix-setup@main
       - name: &flake-checker-name "Flake Checker"
-        if: inputs.nixpkgs-keys != '' || github.repository == 'Malix-Labs/dotfiles'
+        if: runner.os == 'Linux' && (inputs.nixpkgs-keys != '' || github.repository == 'Malix-Labs/dotfiles')
         uses: &flake-checker-action DeterminateSystems/flake-checker-action@v14
         with:
           flake-lock-path: &flake-lock-path "${{ inputs.working-directory || '.' }}/flake.lock"
           fail-mode: &fail-mode true
           nixpkgs-keys: ${{ inputs.nixpkgs-keys || 'nixpkgs-stable,nixpkgs-unstable' }}
       - name: *flake-checker-name
-        if: inputs.nixpkgs-keys == '' && github.repository != 'Malix-Labs/dotfiles'
+        if: runner.os == 'Linux' && inputs.nixpkgs-keys == '' && github.repository != 'Malix-Labs/dotfiles'
         uses: *flake-checker-action
         with:
           flake-lock-path: *flake-lock-path
