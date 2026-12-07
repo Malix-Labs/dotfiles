@@ -5,27 +5,11 @@ on:
     branches:
       - main
   pull_request:
-  workflow_call:
-    inputs:
-      runs-on:
-        description: "Runner label for the job"
-        type: string
-        default: "ubuntu-latest"
-    secrets:
-      token:
-        description: "Optional auth token for external access"
-        required: false
 
 jobs:
-  toplevel:
-    name: "Toplevel"
-    runs-on: ${{ inputs.runs-on || 'ubuntu-latest' }}
-    # Recommended, optional: grant `actions: read` in caller jobs for upfront Hestia pack verification.
-    env:
-      GITHUB_TOKEN: ${{ secrets.token || github.token }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: Malix-Labs/dotfiles/.github/actions/nix-setup@main
-        with:
-          reclaim: true
-      - uses: Malix-Labs/dotfiles/.github/actions/nix-build@main
+  build:
+    permissions:
+      contents: read
+      actions: read
+    uses: Malix-Labs/CIX/.github/workflows/build.yml@main
+    secrets: inherit
