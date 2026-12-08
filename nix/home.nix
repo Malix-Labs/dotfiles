@@ -299,6 +299,7 @@ in
       enable = true;
       package = withGithubToken pkgs.gh;
       extensions = with pkgs; [
+        gh-actions-lock
         gh-stack
       ];
       settings.aliases = {
