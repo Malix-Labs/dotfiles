@@ -43,7 +43,7 @@ jobs:
           ACTOR: ${{ github.actor }}
 
       - uses: actions/checkout@v7.0.1
-      - uses: ./.github/actions/nix-setup
+      - uses: Malix-Labs/CIX/.github/actions/nix-setup@main
 
       - uses: DeterminateSystems/update-flake-lock@v28
         env:
