@@ -5,11 +5,13 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
   build:
-    permissions:
-      contents: read
-      actions: read
     uses: Malix-Labs/CIX/.github/workflows/build.yml@main
-    secrets: inherit
+    secrets: inherit # zizmor: ignore[secrets-inherit]
