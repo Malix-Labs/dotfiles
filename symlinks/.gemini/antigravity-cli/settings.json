@@ -1,0 +1,42 @@
+{
+  "agentMode": "accept-edits",
+  "artifactReviewPolicy": "agent-decides",
+  "enableTerminalSandbox": true,
+  "model": "Gemini 3.8 Flash (Medium)",
+  "notifications": true,
+  "pickerGrouping": "grouped",
+  "runningLightSpeed": "fast",
+  "showFeedbackSurvey": false,
+  "statusLine": {
+    "type": "",
+    "command": "",
+    "enabled": true
+  },
+  "toolPermission": "proceed-in-sandbox",
+  "trustedWorkspaces": [
+    "/home/malix/Repositories/NixOS",
+    "/home/malix/Repositories/Malix-Labs",
+    "/home/malix/Repositories/Malix-Labs/dotfiles",
+    "/home/malix",
+    "/home/malix/Repositories/NixOS/nixos-search",
+    "/home/malix/Repositories/NixOS/nixpkgs",
+    "/home/malix/Repositories/Mic92/nix-fast-build",
+    "/home/malix/Repositories/Malix-Labs/GitHub-Action_Runner-Fetch",
+    "/home/malix/Repositories/NixOS/nixos-hardware",
+    "/home/malix/Repositories/Malix-Labs/NixOS_WinPE",
+    "/home/malix/Repositories/pre-commit",
+    "/home/malix/Repositories/Malix-Labs/Nix_Remote-Builders-Distributed",
+    "/home/malix/Repositories/nix-community/home-manager",
+    "/home/malix/Projets/Diana",
+    "/home/malix/Repositories/zed-industries/zed",
+    "/home/malix/Projects/Diana",
+    "/home/malix/Repositories/cachix/git-hooks.nix",
+    "/home/malix/Repositories/NixOS/surveys",
+    "/home/malix/Repositories/Malix-Labs/nix_options-utils",
+    "/home/malix/Repositories/wvhulle/nu-lint",
+    "/home/malix/Repositories/nix-community/nixdoc",
+    "/home/malix/Repositories/flox/flox",
+    "/home/malix/Repositories/flox/worktrees/flox/quiet-raven/flox",
+    "/home/malix/Repositories/Malix-Labs/Nix_Schemas-Evaluator"
+  ]
+}
