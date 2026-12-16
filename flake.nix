@@ -67,21 +67,17 @@ rec # to pass `nixConfig` as an argument
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    systems.url = "github:nix-systems/default";
-
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs-unstable";
     };
 
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
-    git-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    template-nix = {
+      url = "github:Malix-Labs/Template-Nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs-unstable";
+        flake-parts.follows = "flake-parts";
+      };
     };
 
     vaultix = {
@@ -103,9 +99,8 @@ rec # to pass `nixConfig` as an argument
     nix-remote = {
       url = "github:Malix-Labs/Nix_Remote-Builders-Distributed";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
-      inputs.systems.follows = "systems";
       inputs.flake-parts.follows = "flake-parts";
-      inputs.git-hooks.follows = "git-hooks";
+      inputs.template-nix.follows = "template-nix";
     };
   };
 
@@ -175,12 +170,9 @@ rec # to pass `nixConfig` as an argument
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        inputs.treefmt-nix.flakeModule
-        inputs.git-hooks.flakeModule
+        inputs.template-nix.flakeModules.default
         inputs.vaultix.flakeModules.default
       ];
-
-      systems = import inputs.systems;
 
       perSystem =
         {
@@ -192,13 +184,10 @@ rec # to pass `nixConfig` as an argument
         {
           _module.args.pkgs = inputs'.nixpkgs-unstable.legacyPackages;
 
-          treefmt.programs = {
-            nixfmt.enable = true;
-            deadnix.enable = true;
-            statix.enable = true;
-          };
-
-          pre-commit.settings.hooks.treefmt.enable = true;
+          templateNix.flakeChecker.nixpkgsKeys = [
+            "nixpkgs-unstable"
+            "nixpkgs-stable"
+          ];
 
           packages = pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
             flash-usb-remote = pkgs.writeShellApplication {
