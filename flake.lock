@@ -827,11 +827,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795622710,
-        "narHash": "sha256-A/yiOw3dqslEf1UlEyBwOqmRqyTSGhr/+Nsu0ZRYUpQ=",
+        "lastModified": 1797291143,
+        "narHash": "sha256-e901IADZIoU194sMDicOlZQuxutZu7Bdx/cuFUnvrSs=",
         "owner": "Malix-Labs",
         "repo": "Nix_Remote-Builders-Distributed",
-        "rev": "ac1ccf8db89588ff397626de891f3d52b48cc3d4",
+        "rev": "0165f1a64c8009b62d96bc096a7d6dc67ff09894",
         "type": "github"
       },
       "original": {
