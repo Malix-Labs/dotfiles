@@ -596,7 +596,7 @@
     },
     "git-hooks-nix_2": {
       "inputs": {
-        "flake-compat": "flake-compat_8",
+        "flake-compat": "flake-compat_7",
         "nixpkgs": [
           "schemas-evaluator",
           "nixpkgs"
@@ -618,28 +618,7 @@
     },
     "git-hooks_2": {
       "inputs": {
-        "flake-compat": "flake-compat_5",
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795742716,
-        "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
-        "owner": "cachix",
-        "repo": "git-hooks.nix",
-        "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cachix",
-        "repo": "git-hooks.nix",
-        "type": "github"
-      }
-    },
-    "git-hooks_3": {
-      "inputs": {
-        "flake-compat": "flake-compat_7",
+        "flake-compat": "flake-compat_6",
         "nixpkgs": [
           "nixos-winpe",
           "nixpkgs"
@@ -651,6 +630,28 @@
         "owner": "cachix",
         "repo": "git-hooks.nix",
         "rev": "809414f0cdadf82cf11b06c2b29ba9b3168b3297",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "type": "github"
+      }
+    },
+    "git-hooks_3": {
+      "inputs": {
+        "flake-compat": "flake-compat_8",
+        "nixpkgs": [
+          "template-nix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796777749,
+        "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
         "type": "github"
       },
       "original": {
@@ -816,22 +817,19 @@
         "flake-parts": [
           "flake-parts"
         ],
-        "git-hooks": [
-          "git-hooks"
-        ],
         "nixpkgs": [
           "nixpkgs-unstable"
         ],
-        "systems": [
-          "systems"
+        "template-nix": [
+          "template-nix"
         ]
       },
       "locked": {
-        "lastModified": 1795622710,
-        "narHash": "sha256-A/yiOw3dqslEf1UlEyBwOqmRqyTSGhr/+Nsu0ZRYUpQ=",
+        "lastModified": 1797444361,
+        "narHash": "sha256-0skXlpPwOYS6EBr6x8yEp0VMDkRUoItbHMraPDgRgpM=",
         "owner": "Malix-Labs",
         "repo": "Nix_Remote-Builders-Distributed",
-        "rev": "ac1ccf8db89588ff397626de891f3d52b48cc3d4",
+        "rev": "89d5e2fd25b29849cafc9fda3d3c0293f963341a",
         "type": "github"
       },
       "original": {
@@ -864,7 +862,7 @@
       "inputs": {
         "disko": "disko_2",
         "flake-parts": "flake-parts_6",
-        "git-hooks": "git-hooks_3",
+        "git-hooks": "git-hooks_2",
         "nixpkgs": [
           "nixpkgs-unstable"
         ],
@@ -1050,7 +1048,7 @@
     },
     "pre-commit": {
       "inputs": {
-        "flake-compat": "flake-compat_6",
+        "flake-compat": "flake-compat_5",
         "nixpkgs": [
           "lanzaboote",
           "nixpkgs"
@@ -1103,7 +1101,6 @@
         "determinate": "determinate",
         "disko": "disko",
         "flake-parts": "flake-parts_4",
-        "git-hooks": "git-hooks_2",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
         "l5p-keyboard-rgb": "l5p-keyboard-rgb",
@@ -1116,8 +1113,7 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "schemas-evaluator": "schemas-evaluator",
-        "systems": "systems_6",
-        "treefmt-nix": "treefmt-nix",
+        "template-nix": "template-nix",
         "vaultix": "vaultix"
       }
     },
@@ -1280,23 +1276,28 @@
         "type": "github"
       }
     },
-    "treefmt-nix": {
+    "template-nix": {
       "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "git-hooks": "git-hooks_3",
         "nixpkgs": [
           "nixpkgs-unstable"
-        ]
+        ],
+        "systems": "systems_6"
       },
       "locked": {
-        "lastModified": 1795615686,
-        "narHash": "sha256-/C0FK2Fwq0aWE/GADYyYbAIdQeGfYBbWMin3tfks1NA=",
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "rev": "b7b56d3c8833016c650ca542b1230e6130299741",
+        "lastModified": 1797294014,
+        "narHash": "sha256-qG1qmtar3ggnb1YquJNe4LHHd/l/TJGtEYQnGLxSbgY=",
+        "owner": "Malix-Labs",
+        "repo": "Template-Nix",
+        "rev": "2211713323100a26bd49dd22ab2776f00c8ceebd",
         "type": "github"
       },
       "original": {
-        "owner": "numtide",
-        "repo": "treefmt-nix",
+        "owner": "Malix-Labs",
+        "repo": "Template-Nix",
         "type": "github"
       }
     },
