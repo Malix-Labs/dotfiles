@@ -778,11 +778,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795488087,
-        "narHash": "sha256-pdvOSFXT1AWnQCCo3L21IJA3rKn1QyFiAjx8xSNl64U=",
+        "lastModified": 1797288213,
+        "narHash": "sha256-diphaSPiufDCa3lgTMEDensLyXh9zogMsqC+8kfGQYM=",
         "owner": "powerofthe69",
         "repo": "nix-gaming-edge",
-        "rev": "3b99a6d28c521828facbf7bc12043ef28ff91587",
+        "rev": "be7a9a5ec2a8f79e3702e1ab429201d7180f5bf1",
         "type": "github"
       },
       "original": {
