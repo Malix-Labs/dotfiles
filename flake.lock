@@ -869,11 +869,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1792960843,
-        "narHash": "sha256-TdDQ92zKfEguy8dsZtMNdf9/t6ZBpFanZwSYJCGEfRA=",
+        "lastModified": 1797291168,
+        "narHash": "sha256-6P8HOLamJdOOPYLxzybYKD9+flshsvSs1+iwodC7LJw=",
         "owner": "Malix-Labs",
         "repo": "NixOS_WinPE",
-        "rev": "3a58c7a5e270e1cbc812302af31f4e7eae9ef699",
+        "rev": "0175b96a46a2d44a00ff9839424c1b6bcd157f19",
         "type": "github"
       },
       "original": {
