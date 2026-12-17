@@ -98,9 +98,11 @@ rec # to pass `nixConfig` as an argument
 
     nix-remote = {
       url = "github:Malix-Labs/Nix_Remote-Builders-Distributed";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.template-nix.follows = "template-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs-unstable";
+        flake-parts.follows = "flake-parts";
+        template-nix.follows = "template-nix";
+      };
     };
   };
 
@@ -187,6 +189,11 @@ rec # to pass `nixConfig` as an argument
           templateNix.flakeChecker.nixpkgsKeys = [
             "nixpkgs-unstable"
             "nixpkgs-stable"
+          ];
+
+          pre-commit.settings.hooks.editorconfig-checker.excludes = [
+            "\\.age$"
+            "^nix/users/[^/]+/secrets/cache/"
           ];
 
           packages = pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
