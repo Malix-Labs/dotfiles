@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
       - uses: Malix-Labs/CIX/.github/actions/nix-setup@main
 
-      - uses: DeterminateSystems/update-flake-lock@v28
+      - uses: DeterminateSystems/update-flake-lock@v29
         env:
           TITLE: "update(nix): ${{ inputs.inputs || 'all' }}"
         with:
