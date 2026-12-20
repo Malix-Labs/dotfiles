@@ -215,7 +215,7 @@ rec # to pass `nixConfig` as an argument
           };
 
           devShells.default = pkgs.mkShell {
-            inputsFrom = [ config.pre-commit.devShell ];
+            inputsFrom = [ config.devShells.template ];
             shellHook = ''
               ${config.pre-commit.shellHook}
               # Workaround for google-antigravity/antigravity-cli#2248
