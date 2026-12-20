@@ -1,6 +1,5 @@
 {
 	"helix_mode": true,
-	"proxy": "",
 	"language_models": {
 		"opencode": {
 			"show_go_models": true,
@@ -152,7 +151,6 @@
 		},
 	},
 	"theme": {
-		"mode": "system",
 		"light": "Ayu Light",
 		"dark": "GitHub Dark",
 	},
