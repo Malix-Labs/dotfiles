@@ -56,10 +56,6 @@ in
   boot = {
     loader.timeout = lib.mkDefault 1;
     tmp.useTmpfs = lib.mkDefault true;
-    kernel.sysctl = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-      "kernel.yama.ptrace_scope" = lib.mkDefault 1;
-      "fs.suid_dumpable" = lib.mkDefault 0;
-    };
   };
 
   security = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {

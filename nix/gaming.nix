@@ -21,7 +21,6 @@
     };
 
     gamescope = {
-      enable = true; # already implicitly enabled by `steam.gamescopeSession.enable`
       enableWsi = true;
       capSysNice = true;
     };

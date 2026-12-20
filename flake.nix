@@ -192,7 +192,6 @@ rec # to pass `nixConfig` as an argument
           ];
 
           pre-commit.settings.hooks.editorconfig-checker.excludes = [
-            "\\.age$"
             "^nix/users/[^/]+/secrets/cache/"
             "^symlinks/"
           ];

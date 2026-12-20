@@ -6,7 +6,6 @@
   pkgs,
   pkgs-unstable,
 
-  username,
   dotfilesDirectory,
   ssh,
 
@@ -89,7 +88,6 @@ in
   ];
 
   home = {
-    inherit username;
     stateVersion = "25.11"; # NEVER MUTATE
     packages = with pkgs; [
       audacity
@@ -117,8 +115,6 @@ in
   ];
 
   programs = {
-    home-manager.enable = true;
-
     nix-remote = {
       enable = true;
       settings = {

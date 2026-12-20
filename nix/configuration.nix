@@ -38,7 +38,6 @@
       autoGenerateKeys.enable = true;
       autoEnrollKeys = {
         enable = true;
-        autoReboot = false; # manual: reboot when YOU want it (was true; interacts with winpe-arm BootNext on switch)
         includeFirmwareBuiltinKeys = true;
       };
 
@@ -55,7 +54,6 @@
         autoCryptenroll = {
           enable = true;
           device = "/dev/nvme0n1p2";
-          autoReboot = false; # manual: reboot when YOU want it (was true; interacts with winpe-arm BootNext on switch)
         };
       };
 
@@ -182,7 +180,6 @@
   };
 
   virtualisation = {
-    containers.enable = true;
     podman = {
       enable = true;
       dockerCompat = true;

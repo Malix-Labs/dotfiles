@@ -151,7 +151,6 @@
     # Headless power policy: prevent laptop suspend on lid close
     logind.settings.Login = {
       HandleLidSwitch = "ignore";
-      HandleLidSwitchExternalPower = "ignore";
     };
 
     # Tailscale unattended remote access
@@ -198,6 +197,5 @@
 
   programs.nh.clean = {
     extraArgs = "--keep 3";
-    dates = "weekly";
   };
 }
