@@ -31,16 +31,6 @@
               };
             };
 
-            swap = {
-              priority = 3;
-              size = "13G";
-              content = {
-                type = "swap";
-                discardPolicy = "both";
-                randomEncryption = true;
-              };
-            };
-
             luks = {
               priority = 4;
               size = "100%";
@@ -48,9 +38,49 @@
                 type = "luks";
                 name = "cryptroot";
                 content = {
-                  type = "filesystem";
-                  format = "ext4";
-                  mountpoint = "/";
+                  type = "btrfs";
+                  extraArgs = [ "-f" ];
+                  subvolumes = {
+                    "@" = {
+                      mountpoint = "/";
+                      mountOptions = [
+                        "compress=zstd:1"
+                        "noatime"
+                        "discard=async"
+                      ];
+                    };
+                    "@home" = {
+                      mountpoint = "/home";
+                      mountOptions = [
+                        "compress=zstd:1"
+                        "noatime"
+                        "discard=async"
+                      ];
+                    };
+                    "@nix" = {
+                      mountpoint = "/nix";
+                      mountOptions = [
+                        "compress=zstd:1"
+                        "noatime"
+                        "discard=async"
+                      ];
+                    };
+                    "@var-log" = {
+                      mountpoint = "/var/log";
+                      mountOptions = [
+                        "compress=zstd:1"
+                        "noatime"
+                        "discard=async"
+                      ];
+                    };
+                    "@swap" = {
+                      mountpoint = "/swap";
+                      mountOptions = [
+                        "noatime"
+                      ];
+                      swap.swapfile.size = "8G";
+                    };
+                  };
                 };
               };
             };
