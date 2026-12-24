@@ -58,17 +58,17 @@ in
     };
   };
 
-  variable.private_key_path = {
+  variable.private_key = {
     type = "string";
     sensitive = true;
-    description = "Path to the OCI API signing private key (pass via TF_VAR_private_key_path; never commit).";
+    description = "OCI API signing private key PEM (injected in-memory via TF_VAR_private_key; never written to disk).";
   };
 
   provider.oci = {
     tenancy_ocid = tenancyOcid;
     user_ocid = userOcid;
     inherit fingerprint region;
-    private_key_path = "\${var.private_key_path}";
+    private_key = "\${var.private_key}";
   };
 
   data = {

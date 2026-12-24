@@ -218,13 +218,37 @@ rec # to pass `nixConfig` as an argument
                 '';
               };
             }
-            // {
-              oci-config = inputs.terranix.lib.terranixConfiguration {
-                inherit (pkgs.stdenv.hostPlatform) system;
-                extraArgs = { inherit ssh; };
-                modules = [ ./infra/oci ];
-              };
-            };
+            // (
+              let
+                oci-config = inputs.terranix.lib.terranixConfiguration {
+                  inherit (pkgs.stdenv.hostPlatform) system;
+                  extraArgs = { inherit ssh; };
+                  modules = [ ./infra/oci ];
+                };
+                ociTofu = pkgs.opentofu.withPlugins (p: [ p.oracle_oci ]);
+              in
+              {
+                inherit oci-config;
+                oci = pkgs.writeShellApplication {
+                  name = "oci";
+                  runtimeInputs = [
+                    pkgs.rage
+                    ociTofu
+                  ];
+                  text = ''
+                    oci_dir="''${OCI_DIR:-infra/oci}"
+                    cp -f ${oci-config} "$oci_dir/config.tf.json"
+                    chmod 644 "$oci_dir/config.tf.json"
+                    if [ "''${1:-}" = "init" ] || [ "''${1:-}" = "validate" ] || [ "''${1:-}" = "fmt" ]; then
+                      exec tofu -chdir="$oci_dir" "$@"
+                    fi
+                    TF_VAR_private_key="$(rage -d -i "''${AGE_IDENTITY:-$HOME/${ssh.dir}/master}" "$oci_dir/oci_api_key.pem.age")"
+                    export TF_VAR_private_key
+                    exec tofu -chdir="$oci_dir" "$@"
+                  '';
+                };
+              }
+            );
 
           devShells.default = pkgs.mkShell {
             inputsFrom = [ config.devShells.template ];
