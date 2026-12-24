@@ -16,3 +16,10 @@ id_rsa
 id_ecdsa
 id_dsa
 !*.pub
+
+# OpenTofu / Terraform
+.terraform/
+config.tf.json
+*.tfstate
+*.tfstate.*
+*.tfvars
