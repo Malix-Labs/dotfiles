@@ -869,11 +869,11 @@
         "template-nix": "template-nix"
       },
       "locked": {
-        "lastModified": 1797592441,
-        "narHash": "sha256-RuVXYC4Jw04cj84rO1fPSssTx3LuuV1Gvyp0AdiI2cQ=",
+        "lastModified": 1797798119,
+        "narHash": "sha256-KUvn1i2adeP2Q9uoSk604og8QclshJBzvPKKV1vuGtA=",
         "owner": "Malix-Labs",
         "repo": "NixOS_WinPE",
-        "rev": "177731a8938c040f5663373aa77887af7de60fef",
+        "rev": "8434932b5d9472f138cd83992b442cf3f3e3ecaf",
         "type": "github"
       },
       "original": {
@@ -915,6 +915,22 @@
       }
     },
     "nixpkgs-arbitre": {
+      "locked": {
+        "lastModified": 1797635708,
+        "narHash": "sha256-pHLI4y+RtlhWm0KxgHtDHWQNZnGVyr+/vl9w7c8Hzcg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "6d2bf191ab0e228a93802e0e327e5180079842b1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "pull/604031/head",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-arbitre_2": {
       "locked": {
         "lastModified": 1797635708,
         "narHash": "sha256-pHLI4y+RtlhWm0KxgHtDHWQNZnGVyr+/vl9w7c8Hzcg=",
@@ -1303,14 +1319,15 @@
           "nixos-winpe",
           "nixpkgs"
         ],
+        "nixpkgs-arbitre": "nixpkgs-arbitre",
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1797294014,
-        "narHash": "sha256-qG1qmtar3ggnb1YquJNe4LHHd/l/TJGtEYQnGLxSbgY=",
+        "lastModified": 1797768764,
+        "narHash": "sha256-8gkpkmmYuo6s46m0j0lOvmupwzcOaNXVEILhLTSw9MI=",
         "owner": "Malix-Labs",
         "repo": "Template-Nix",
-        "rev": "2211713323100a26bd49dd22ab2776f00c8ceebd",
+        "rev": "b72fac6a33daee5d89344dfdbb8ef44373adf585",
         "type": "github"
       },
       "original": {
@@ -1328,7 +1345,7 @@
         "nixpkgs": [
           "nixpkgs-unstable"
         ],
-        "nixpkgs-arbitre": "nixpkgs-arbitre",
+        "nixpkgs-arbitre": "nixpkgs-arbitre_2",
         "systems": "systems_6"
       },
       "locked": {
