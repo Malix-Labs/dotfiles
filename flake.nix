@@ -85,6 +85,11 @@ rec # to pass `nixConfig` as an argument
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    terranix = {
+      url = "github:terranix/terranix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     impermanence = {
       url = "github:nix-community/impermanence";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -196,22 +201,30 @@ rec # to pass `nixConfig` as an argument
             "^symlinks/"
           ];
 
-          packages = pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-            flash-usb-remote = pkgs.writeShellApplication {
-              name = "flash-usb-remote";
-              runtimeInputs = with pkgs; [
-                rage
-                coreutils
-                util-linux
-                inputs'.disko.packages.disko-install
-              ];
-              text = ''
-                USB_HOSTNAME="''${USB_HOSTNAME:-${usbHostName}}" \
-                MASTER_KEY_PUB="''${MASTER_KEY_PUB:-${ssh.identities.master}}" \
-                exec ${./scripts/flash-usb-remote.bash} "$@"
-              '';
+          packages =
+            pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+              flash-usb-remote = pkgs.writeShellApplication {
+                name = "flash-usb-remote";
+                runtimeInputs = with pkgs; [
+                  rage
+                  coreutils
+                  util-linux
+                  inputs'.disko.packages.disko-install
+                ];
+                text = ''
+                  USB_HOSTNAME="''${USB_HOSTNAME:-${usbHostName}}" \
+                  MASTER_KEY_PUB="''${MASTER_KEY_PUB:-${ssh.identities.master}}" \
+                  exec ${./scripts/flash-usb-remote.bash} "$@"
+                '';
+              };
+            }
+            // {
+              oci-config = inputs.terranix.lib.terranixConfiguration {
+                inherit (pkgs.stdenv.hostPlatform) system;
+                extraArgs = { inherit ssh; };
+                modules = [ ./infra/oci ];
+              };
             };
-          };
 
           devShells.default = pkgs.mkShell {
             inputsFrom = [ config.devShells.template ];
