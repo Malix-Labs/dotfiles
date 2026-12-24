@@ -164,31 +164,33 @@ in
       security_list_ids = [ "\${oci_core_security_list.public.id}" ];
     };
 
-    # 1x Ampere A1 (2 OCPUs, 12 GB RAM, 100 GB boot volume)
-    oci_core_instance.arm_1 = mkInstance {
-      name = "nixos-arm-1";
-      shape = "VM.Standard.A1.Flex";
-      imageRef = "data.oci_core_images.nixos_aarch64.images[0].id";
-      bootVolumeGb = 100;
-      shapeConfig = {
-        ocpus = 2;
-        memory_in_gbs = 12;
+    oci_core_instance = {
+      # 1x Ampere A1 (2 OCPUs, 12 GB RAM, 100 GB boot volume)
+      arm_1 = mkInstance {
+        name = "nixos-arm-1";
+        shape = "VM.Standard.A1.Flex";
+        imageRef = "data.oci_core_images.nixos_aarch64.images[0].id";
+        bootVolumeGb = 100;
+        shapeConfig = {
+          ocpus = 2;
+          memory_in_gbs = 12;
+        };
       };
-    };
 
-    # 2x AMD E2.1.Micro (1/8 OCPU, 1 GB RAM, 50 GB boot volume each -> 200 GB total)
-    oci_core_instance.micro_1 = mkInstance {
-      name = "nixos-micro-1";
-      shape = "VM.Standard.E2.1.Micro";
-      imageRef = "data.oci_core_images.nixos_x86_64.images[0].id";
-      bootVolumeGb = 50;
-    };
+      # 2x AMD E2.1.Micro (1/8 OCPU, 1 GB RAM, 50 GB boot volume each -> 200 GB total)
+      micro_1 = mkInstance {
+        name = "nixos-micro-1";
+        shape = "VM.Standard.E2.1.Micro";
+        imageRef = "data.oci_core_images.nixos_x86_64.images[0].id";
+        bootVolumeGb = 50;
+      };
 
-    oci_core_instance.micro_2 = mkInstance {
-      name = "nixos-micro-2";
-      shape = "VM.Standard.E2.1.Micro";
-      imageRef = "data.oci_core_images.nixos_x86_64.images[0].id";
-      bootVolumeGb = 50;
+      micro_2 = mkInstance {
+        name = "nixos-micro-2";
+        shape = "VM.Standard.E2.1.Micro";
+        imageRef = "data.oci_core_images.nixos_x86_64.images[0].id";
+        bootVolumeGb = 50;
+      };
     };
   };
 
