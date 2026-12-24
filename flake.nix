@@ -220,15 +220,19 @@ rec # to pass `nixConfig` as an argument
             }
             // (
               let
-                oci-config = inputs.terranix.lib.terranixConfiguration {
-                  inherit (pkgs.stdenv.hostPlatform) system;
-                  extraArgs = { inherit ssh; };
-                  modules = [ ./infra/oci ];
-                };
+                mkOciConfig =
+                  stack:
+                  inputs.terranix.lib.terranixConfiguration {
+                    inherit (pkgs.stdenv.hostPlatform) system;
+                    extraArgs = { inherit ssh; };
+                    modules = [ ./infra/oci/${stack} ];
+                  };
+                oci-foundation-config = mkOciConfig "foundation";
+                oci-compute-config = mkOciConfig "compute";
                 ociTofu = pkgs.opentofu.withPlugins (p: [ p.oracle_oci ]);
               in
               {
-                inherit oci-config;
+                inherit oci-foundation-config oci-compute-config;
                 oci = pkgs.writeShellApplication {
                   name = "oci";
                   runtimeInputs = [
@@ -236,15 +240,34 @@ rec # to pass `nixConfig` as an argument
                     ociTofu
                   ];
                   text = ''
-                    oci_dir="''${OCI_DIR:-infra/oci}"
-                    cp -f ${oci-config} "$oci_dir/config.tf.json"
-                    chmod 644 "$oci_dir/config.tf.json"
+                    oci_root="''${OCI_DIR:-infra/oci}"
+                    stack="''${1:-}"
+                    case "$stack" in
+                      foundation)
+                        cfg="${oci-foundation-config}"
+                        shift
+                        ;;
+                      compute)
+                        cfg="${oci-compute-config}"
+                        shift
+                        ;;
+                      *)
+                        echo "Usage: oci <foundation|compute> <tofu-args...>" >&2
+                        exit 1
+                        ;;
+                    esac
+                    stack_dir="$oci_root/$stack"
+                    mkdir -p "$stack_dir"
+                    cp -f "$cfg" "$stack_dir/config.tf.json"
+                    chmod 644 "$stack_dir/config.tf.json"
                     if [ "''${1:-}" = "init" ] || [ "''${1:-}" = "validate" ] || [ "''${1:-}" = "fmt" ]; then
-                      exec tofu -chdir="$oci_dir" "$@"
+                      exec tofu -chdir="$stack_dir" "$@"
                     fi
-                    TF_VAR_private_key="$(rage -d -i "''${AGE_IDENTITY:-$HOME/${ssh.dir}/master}" "$oci_dir/oci_api_key.pem.age")"
-                    export TF_VAR_private_key
-                    exec tofu -chdir="$oci_dir" "$@"
+                    identity="''${AGE_IDENTITY:-$HOME/${ssh.dir}/master}"
+                    TF_VAR_private_key="$(rage -d -i "$identity" "$oci_root/oci_api_key.pem.age")"
+                    TF_VAR_state_passphrase="$(rage -d -i "$identity" "$oci_root/state_passphrase.age")"
+                    export TF_VAR_private_key TF_VAR_state_passphrase
+                    exec tofu -chdir="$stack_dir" "$@"
                   '';
                 };
               }
