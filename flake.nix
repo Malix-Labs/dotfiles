@@ -260,12 +260,19 @@ rec # to pass `nixConfig` as an argument
                     mkdir -p "$stack_dir"
                     cp -f "$cfg" "$stack_dir/config.tf.json"
                     chmod 644 "$stack_dir/config.tf.json"
-                    if [ "''${1:-}" = "init" ] || [ "''${1:-}" = "validate" ] || [ "''${1:-}" = "fmt" ]; then
+                    if [ "''${1:-}" = "validate" ] || [ "''${1:-}" = "fmt" ] || [ "''${1:-} ''${2:-}" = "init -backend=false" ]; then
+                      TF_VAR_state_passphrase="''${TF_VAR_state_passphrase:-validation-only-dummy-passphrase-not-secret}"
+                      export TF_VAR_state_passphrase
                       exec tofu -chdir="$stack_dir" "$@"
                     fi
                     identity="''${AGE_IDENTITY:-$HOME/${ssh.dir}/master}"
                     TF_VAR_private_key="$(rage -d -i "$identity" "$oci_root/oci_api_key.pem.age")"
                     TF_VAR_state_passphrase="$(rage -d -i "$identity" "$oci_root/state_passphrase.age")"
+                    r2_env="$(rage -d -i "$identity" "$oci_root/r2_credentials.age")"
+                    while IFS='=' read -r k v; do
+                      [ -n "$k" ] && export "$k=$v"
+                    done <<< "$r2_env"
+                    unset r2_env
                     export TF_VAR_private_key TF_VAR_state_passphrase
                     exec tofu -chdir="$stack_dir" "$@"
                   '';
