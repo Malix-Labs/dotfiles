@@ -48,12 +48,17 @@ in
 {
   imports = [ ../common.nix ];
 
-  terraform.encryption.remote_state_data_sources.default.method = "method.aes_gcm.main";
+  terraform = {
+    backend.s3.key = "oci/compute/terraform.tfstate";
+    encryption.remote_state_data_sources.default.method = "method.aes_gcm.main";
+  };
 
   data = {
     terraform_remote_state.foundation = {
-      backend = "local";
-      config.path = "../foundation/terraform.tfstate";
+      backend = "s3";
+      config = config.terraform.backend.s3 // {
+        key = "oci/foundation/terraform.tfstate";
+      };
     };
 
     # Resolve latest NixOS custom images owned directly by this tenancy

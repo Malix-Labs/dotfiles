@@ -6,6 +6,8 @@ in
 {
   imports = [ ../common.nix ];
 
+  terraform.backend.s3.key = "oci/foundation/terraform.tfstate";
+
   data = {
     oci_identity_availability_domains.this.compartment_id = tenancyOcid;
     oci_identity_region_subscriptions.this.tenancy_id = tenancyOcid;
