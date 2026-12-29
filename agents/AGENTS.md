@@ -35,4 +35,4 @@
 
 ## Specialized Skills
 
-Load portable skills from `~/.agents/skills/` on demand when relevant: `engineering` (software, Nix, architecture, systems), `decisions` (non-trivial multi-option evaluations), and `personal` (career, business, strategy, negotiation, public writing/optics, identity, health).
+Always load `engineering` from `~/.agents/skills/` before code, Nix, git, or CI work; load `decisions` (non-trivial multi-option evaluations) and `personal` (career, business, strategy, negotiation, external drafts/comms, optics, identity, health) when relevant.
