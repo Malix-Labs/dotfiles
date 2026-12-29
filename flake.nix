@@ -14,6 +14,11 @@ rec # to pass `nixConfig` as an argument
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    # Temporary until https://github.com/nix-community/home-manager/pull/10134 merges
+    home-manager-pr-10134 = {
+      url = "github:nix-community/home-manager/pull/10134/head";
+      flake = false;
+    };
 
     lanzaboote = {
       url = "github:nix-community/lanzaboote";
