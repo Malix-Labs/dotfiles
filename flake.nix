@@ -153,6 +153,7 @@ rec # to pass `nixConfig` as an argument
       hostName = "${username}-legion-nixos";
       usbHostName = "usb-remote";
       dotfilesDirectory = "Repositories/Malix-Labs/dotfiles";
+      privateDotfilesDirectory = "Repositories/Malix-Labs/dotfiles-private";
       secretsDir = "./nix/users/${username}/secrets";
 
       ssh = {
@@ -176,6 +177,7 @@ rec # to pass `nixConfig` as an argument
           hostName
           usbHostName
           dotfilesDirectory
+          privateDotfilesDirectory
           ssh
           ;
       };

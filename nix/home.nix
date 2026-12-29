@@ -7,6 +7,7 @@
   pkgs-unstable,
 
   dotfilesDirectory,
+  privateDotfilesDirectory,
   ssh,
 
   declarative-flatpak,
@@ -25,6 +26,8 @@ let
     lib.genAttrs paths (path: {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${dotfilesDirectory}/symlinks/${path}";
     });
+
+  agentsMd = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${dotfilesDirectory}/agents/AGENTS.md";
 
   nu = lib.getExe pkgs.nushell;
   sshDir = "${config.home.homeDirectory}/${ssh.dir}";
@@ -110,11 +113,32 @@ in
     ];
   };
 
-  xdg.configFile = mapSymlinks [ "zed" ];
-  home.file = mapSymlinks [
-    ".gemini/config"
-    ".gemini/antigravity-cli"
-  ];
+  agents.skills.bundles = [ ../agents/skills ];
+
+  xdg.configFile = mapSymlinks [ "zed" ] // {
+    "opencode/AGENTS.md".source = agentsMd;
+  };
+  home.file =
+    mapSymlinks [
+      ".gemini/config"
+      ".gemini/antigravity-cli"
+    ]
+    //
+      lib.genAttrs
+        [
+          ".gemini/AGENTS.md"
+          ".codex/AGENTS.md"
+          ".copilot/copilot-instructions.md"
+          ".pi/agent/AGENTS.md"
+          ".omp/agent/AGENTS.md"
+        ]
+        (_: {
+          source = agentsMd;
+        })
+    // {
+      ".agents/skills/personal".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${privateDotfilesDirectory}/skills/personal";
+    };
 
   programs = {
     nix-remote = {
