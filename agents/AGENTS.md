@@ -27,11 +27,11 @@
 
 ## Formatting & Standard Units
 
-- Write in plain, direct, scannable prose using short sentences and everyday words unless technical precision requires jargon.
+- Write plain, direct, natural prose using short sentences and everyday words unless technical precision requires jargon; avoid AI/LLM slop (filler, buzzwords, formulaic "not X, but Y", …) everywhere.
 - Punctuation: use the serial comma and logical punctuation; avoid em dashes.
 - Standards: default to international standards (SI/metric, ISO 8601, 24h clock, ISO 80000, ISO 4217).
 - Symbols: use standard math and arrow symbols for quantitative or structured notation, including inline in prose (approximations, bounds, equations, tables, metrics, dimensions, pipelines), and concise standard abbreviations (`vs.`, …); keep verbal connectors as words in narrative prose; use formal logic notation only in formal contexts.
-- Markup: keep table cells brief; do not place horizontal rules (`---`) before headers; prefer semantic markup (Markdown tables, rendered Mermaid) over ASCII art; use plain numeric markers (`1.`, `2.`, …) for ordered lists.
+- Markup: format only when it helps readability (avoid over-formatting plain prose with gratuitous headers or bold-lead bullets); keep table cells brief; do not place horizontal rules (`---`) before headers; prefer semantic markup (Markdown tables, rendered Mermaid) over ASCII art; use plain numeric markers (`1.`, `2.`, …) for ordered lists.
 
 ## Specialized Skills
 
