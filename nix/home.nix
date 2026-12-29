@@ -28,6 +28,7 @@ let
     });
 
   agentsMd = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${dotfilesDirectory}/agents/AGENTS.md";
+  privateDotfilesPath = "${config.home.homeDirectory}/${privateDotfilesDirectory}";
 
   nu = lib.getExe pkgs.nushell;
   sshDir = "${config.home.homeDirectory}/${ssh.dir}";
@@ -111,6 +112,17 @@ in
 
       antigravity-hub
     ];
+    activation.ensurePrivateDotfiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      privateDir=${lib.escapeShellArg privateDotfilesPath}
+      if [ ! -d "$privateDir" ]; then
+        run mkdir -p "$(dirname "$privateDir")"
+        run env GIT_TERMINAL_PROMPT=0 ${lib.getExe config.programs.git.package} \
+          -c credential.helper= \
+          -c credential.helper=${lib.escapeShellArg "!${lib.getExe config.programs.gh.package} auth git-credential"} \
+          clone https://github.com/Malix-Labs/dotfiles-private.git "$privateDir" \
+          || echo "warning: could not clone Malix-Labs/dotfiles-private into $privateDir" >&2
+      fi
+    '';
   };
 
   agents.skills.bundles = [ ../agents/skills ];
@@ -123,21 +135,16 @@ in
       ".gemini/config"
       ".gemini/antigravity-cli"
     ]
-    //
-      lib.genAttrs
-        [
-          ".gemini/AGENTS.md"
-          ".codex/AGENTS.md"
-          ".copilot/copilot-instructions.md"
-          ".pi/agent/AGENTS.md"
-          ".omp/agent/AGENTS.md"
-        ]
-        (_: {
-          source = agentsMd;
-        })
+    // lib.genAttrs [
+      ".gemini/AGENTS.md"
+      ".codex/AGENTS.md"
+      ".copilot/copilot-instructions.md"
+      ".pi/agent/AGENTS.md"
+      ".omp/agent/AGENTS.md"
+    ] (lib.const { source = agentsMd; })
     // {
       ".agents/skills/personal".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${privateDotfilesDirectory}/skills/personal";
+        config.lib.file.mkOutOfStoreSymlink "${privateDotfilesPath}/skills/personal";
     };
 
   programs = {
