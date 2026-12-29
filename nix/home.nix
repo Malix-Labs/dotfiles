@@ -70,7 +70,7 @@ let
       };
     };
 
-  secretPath = name: "/run/vaultix.d/${name}";
+  secretPath = name: osConfig.vaultix.secrets.${name}.path;
   withGithubToken =
     pkg:
     wrapWithSecretEnv {
