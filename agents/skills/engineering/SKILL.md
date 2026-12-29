@@ -18,7 +18,7 @@ description: "Load for software, architecture, Nix, git, CI, and systems tasks: 
 
 1. Upstream the fix unless a sound fix or PR already exists.
 2. Consume upstream PRs or patch stacks directly when feasible (e.g., pinning an upstream PR commit or non-flake input rather than copying files into the repo).
-3. When a temporary workaround or pinned PR input is required, keep the delta minimal and attach an upstream-linked removal path: a `BLOCKED-BY: <upstream-url>` draft revert/cleanup PR (with a `revert(...): ...` title and minimal body), an inline blocked-by comment, or an expiry check.
+3. When a temporary workaround or pinned input is needed, keep the delta minimal and default to a companion draft cleanup PR/MR with `BLOCKED-BY: <upstream-url>` (plus an inline comment or expiry check, or those alone without a forge).
 
 ## Non-Negotiable Invariants
 
@@ -26,6 +26,7 @@ description: "Load for software, architecture, Nix, git, CI, and systems tasks: 
 
 ## Comments, Commits & Conventions
 
-- Comments and commits explain only non-obvious "why" and invariants, never what the code already states.
+- Favor self-documenting code and colocate documentation with the code (types, docstrings, comments) as SSoT; comments and commits explain only non-obvious "why" and invariants, never what the code already states.
+- Group related commits into one merge commit (via a PR/MR when using a forge) and preserve the merge rather than squashing or linearizing history.
 - Treat "industry standard" popularity as a weak quality proxy when designing owned or greenfield systems.
 - When patching external codebases (e.g., `nixpkgs`, `home-manager`, `flox`, upstream PRs), existing repository conventions, style, and tooling override personal preferences.
