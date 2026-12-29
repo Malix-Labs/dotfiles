@@ -16,7 +16,6 @@
 
   nix-index-database,
   nix-remote,
-  home-manager-pr-10134,
 
   ...
 }:
@@ -90,7 +89,6 @@ in
     agent-quota-timer-utils.homeModules.default
     nix-index-database.homeModules.nix-index
     nix-remote.homeManagerModules.default
-    "${home-manager-pr-10134}/modules/agents/skills.nix" # Temporary until https://github.com/nix-community/home-manager/pull/10134 merges
   ];
 
   home = {
