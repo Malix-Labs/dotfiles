@@ -15,10 +15,9 @@ description: "Load for software, architecture, Nix, git, CI, and systems tasks: 
 
 - Before building locally, check whether the functionality already exists, belongs upstream, or fits a separate repository.
 - Avoid vendoring where upstream is viable:
-
-1. Upstream the fix unless a sound fix or PR already exists.
-2. Consume upstream PRs or patch stacks directly when feasible (e.g., pinning an upstream PR commit or non-flake input rather than copying files into the repo).
-3. When a temporary workaround or pinned input is needed, keep the delta minimal and default to a companion draft cleanup PR/MR with `BLOCKED-BY: <upstream-url>` (plus an inline comment or expiry check, or those alone without a forge).
+	1. Upstream the fix unless a sound fix or PR already exists.
+	2. Consume upstream PRs or patch stacks directly when feasible (e.g., pinning an upstream PR commit or non-flake input rather than copying files into the repo).
+	3. When a temporary workaround or pinned input is needed, keep the delta minimal and default to a companion draft cleanup PR/MR with `BLOCKED-BY: <upstream-url>` (plus an inline comment or expiry check, or those alone without a forge).
 
 ## Non-Negotiable Invariants
 
