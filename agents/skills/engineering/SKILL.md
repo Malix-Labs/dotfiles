@@ -9,7 +9,7 @@ description: "Load for software, architecture, Nix, git, CI, and systems tasks: 
 
 - Combine rigor with minimalism: prefer the smallest complete solution, deletion over addition, minimal deltas over sane upstream defaults, SSoT, DRY, and cheap, clean abstractions over strict YAGNI.
 - Reject speculative wrappers or unused "for later" code.
-- Distinguish cheap idea capture (such as logging an issue) from build and maintenance commitment.
+- Distinguish cheap idea capture from build and maintenance commitment.
 
 ## Upstream-First Reuse & Removal Paths
 
