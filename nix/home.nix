@@ -118,7 +118,7 @@ in
         run mkdir -p "$(dirname "$privateDir")"
         run env GIT_TERMINAL_PROMPT=0 ${lib.getExe config.programs.git.package} \
           -c credential.helper= \
-          -c credential.helper=${lib.escapeShellArg "!${lib.getExe config.programs.gh.package} auth git-credential"} \
+          -c credential.helper=${lib.escapeShellArg "!${lib.getExe (withGithubToken config.programs.gh.package)} auth git-credential"} \
           clone https://github.com/Malix-Labs/dotfiles-private.git "$privateDir" \
           || echo "warning: could not clone Malix-Labs/dotfiles-private into $privateDir" >&2
       fi
@@ -327,7 +327,6 @@ in
 
     gh = {
       enable = true;
-      package = withGithubToken pkgs.gh;
       extensions = with pkgs; [
         gh-actions-lock
         gh-stack
