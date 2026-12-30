@@ -1466,11 +1466,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1793623395,
-        "narHash": "sha256-BRXVHllfAnqnzjihNsR16o+w+SiCy/nTyvnzdNYQZwc=",
+        "lastModified": 1798351906,
+        "narHash": "sha256-V9bCVhFB4OBs7DmSUSl0iVBIS8upR/0BI+XRsGPSIBg=",
         "owner": "milieuim",
         "repo": "vaultix",
-        "rev": "51582d8c18de03be6365066607241b9235e35367",
+        "rev": "b84ea2cc3d3b79202f74f438c9965a73a997feb0",
         "type": "github"
       },
       "original": {
