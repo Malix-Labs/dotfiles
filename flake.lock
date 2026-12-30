@@ -570,6 +570,32 @@
         "type": "github"
       }
     },
+    "gemini-web-sync": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ],
+        "template-nix": [
+          "template-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798632500,
+        "narHash": "sha256-cf5qfg1r7y0lQpsqT/h2eqXhDQ3E7AQnCSgeLngaA4M=",
+        "owner": "Malix-Labs",
+        "repo": "Gemini-Web_Sync",
+        "rev": "78f51c9abcf8a6b5d2617b60a5d680ad955b5074",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Malix-Labs",
+        "repo": "Gemini-Web_Sync",
+        "type": "github"
+      }
+    },
     "git-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -1170,6 +1196,7 @@
         "determinate": "determinate",
         "disko": "disko",
         "flake-parts": "flake-parts_4",
+        "gemini-web-sync": "gemini-web-sync",
         "home-manager": "home-manager",
         "home-manager-pr-10134": "home-manager-pr-10134",
         "impermanence": "impermanence",

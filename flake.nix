@@ -114,6 +114,15 @@ rec # to pass `nixConfig` as an argument
         template-nix.follows = "template-nix";
       };
     };
+
+    gemini-web-sync = {
+      url = "github:Malix-Labs/Gemini-Web_Sync";
+      inputs = {
+        nixpkgs.follows = "nixpkgs-unstable";
+        flake-parts.follows = "flake-parts";
+        template-nix.follows = "template-nix";
+      };
+    };
   };
 
   nixConfig = {
@@ -224,6 +233,9 @@ rec # to pass `nixConfig` as an argument
                   exec ${./scripts/flash-usb-remote.bash} "$@"
                 '';
               };
+            }
+            // {
+              inherit (inputs'.gemini-web-sync.packages) notify-gemini-skills;
             }
             // (
               let

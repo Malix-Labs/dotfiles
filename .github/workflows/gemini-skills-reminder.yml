@@ -1,0 +1,41 @@
+name: "Gemini Skills Sync Reminder"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "agents/**"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: "gemini-skills-reminder"
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: Malix-Labs/CIX/.github/actions/nix-setup@main
+        with:
+          hestia: "false"
+          summarize: "false"
+
+      - name: Notify Google Tasks via Nix CLI
+        env:
+          WEBHOOK_URL: ${{ secrets.GEMINI_TASKS_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.GEMINI_TASKS_WEBHOOK_SECRET }}
+          REPO_NAME: ${{ github.repository }}
+          PATH_PREFIX: "agents/"
+          EVENT_NAME: ${{ github.event_name }}
+          COMMIT_URL: ${{ github.event.head_commit.url || '' }}
+        run: nix run .#notify-gemini-skills
