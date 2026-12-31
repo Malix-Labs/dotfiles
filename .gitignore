@@ -1,7 +1,10 @@
 # Local Tooling
 .envrc
+.envrc.local
 .direnv/
 .pre-commit-config.yaml
+result
+result-*
 
 # Secrets
 .env
