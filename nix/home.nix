@@ -227,10 +227,9 @@ in
           autoStash = true;
           missingCommitsCheck = "error";
         };
-        merge.autoStash = true;
-        rerere = {
-          enabled = true;
-          autoUpdate = true;
+        merge = {
+          autoStash = true;
+          conflictStyle = "zdiff3";
         };
         push = {
           autoSetupRemote = true;
@@ -306,12 +305,6 @@ in
       settings = {
         inherit (vcs) user;
       };
-    };
-
-    mergiraf = {
-      enable = true;
-      enableGitIntegration = true;
-      enableJujutsuIntegration = true;
     };
 
     ssh = {
