@@ -37,5 +37,6 @@ jobs:
           REPO_NAME: ${{ github.repository }}
           PATH_PREFIX: "agents/"
           EVENT_NAME: ${{ github.event_name }}
-          COMMIT_URL: ${{ github.event.head_commit.url || '' }}
+          OLD_SHA: ${{ github.event.before || '' }}
+          NEW_SHA: ${{ github.event.after || github.sha }}
         run: nix run .#notify-gemini-skills
