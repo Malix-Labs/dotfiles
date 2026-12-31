@@ -107,7 +107,16 @@ in
       })
       (withGithubToken osConfig.nix.package)
 
-      forgejo-cli
+      # BLOCKED-BY: https://github.com/NixOS/nixpkgs/pull/609605
+      # Upstream: https://codeberg.org/forgejo-contrib/forgejo-cli/pulls/826
+      (forgejo-cli.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          (fetchurl {
+            url = "https://codeberg.org/forgejo-contrib/forgejo-cli/commit/4886784a07f9e297f6834d2046a0f51149ffe356.patch";
+            hash = "sha256-2j8GASGyAwTEDmFB7tikT5UBPUEEnrj4Bq03L8wZEfE=";
+          })
+        ];
+      }))
       tea
 
       antigravity-hub
