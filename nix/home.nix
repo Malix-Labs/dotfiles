@@ -138,6 +138,13 @@ in
 
   xdg.configFile = mapSymlinks [ "zed" ] // {
     "opencode/AGENTS.md".source = agentsMd;
+    # BLOCKED-BY: PRLINK
+    # carapace-bridge runs zsh with --no-rcs, skipping NixOS fpath setup in /etc/zshenv
+    "carapace/bridge/zsh/.zshrc".text = ''
+      for dir in ''${(s.:.)XDG_DATA_DIRS}; do
+        [[ -d "$dir/zsh/site-functions" ]] && fpath+=("$dir/zsh/site-functions")
+      done
+    '';
   };
   home.file =
     mapSymlinks [
@@ -204,7 +211,15 @@ in
 
     direnv.enable = true;
 
-    carapace.enable = true;
+    carapace = {
+      enable = true;
+      environment.CARAPACE_BRIDGES = "fish,bash,zsh";
+      extraPackages = with pkgs; [
+        fish
+        bash
+        zsh
+      ];
+    };
 
     starship.enable = true;
 
