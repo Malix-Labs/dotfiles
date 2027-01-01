@@ -138,7 +138,7 @@ in
 
   xdg.configFile = mapSymlinks [ "zed" ] // {
     "opencode/AGENTS.md".source = agentsMd;
-    # BLOCKED-BY: PRLINK
+    # BLOCKED-BY: https://github.com/carapace-sh/carapace-bridge/pull/364
     # carapace-bridge runs zsh with --no-rcs, skipping NixOS fpath setup in /etc/zshenv
     "carapace/bridge/zsh/.zshrc".text = ''
       for dir in ''${(s.:.)XDG_DATA_DIRS}; do
