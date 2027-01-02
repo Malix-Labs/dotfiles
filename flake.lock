@@ -940,7 +940,17 @@
       }
     },
     "nixos-oracle-cloud-image": {
-      "flake": false,
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ],
+        "template-nix": [
+          "template-nix"
+        ]
+      },
       "locked": {
         "lastModified": 1798666291,
         "narHash": "sha256-jIZ8AN3VJzpYlSemz7ytIHQUDgJALdfqriFn8TENri4=",

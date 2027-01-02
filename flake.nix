@@ -97,7 +97,11 @@ rec # to pass `nixConfig` as an argument
 
     nixos-oracle-cloud-image = {
       url = "github:Malix-Labs/NixOS_Oracle-Cloud-Image";
-      flake = false;
+      inputs = {
+        nixpkgs.follows = "nixpkgs-unstable";
+        flake-parts.follows = "flake-parts";
+        template-nix.follows = "template-nix";
+      };
     };
 
     impermanence = {
