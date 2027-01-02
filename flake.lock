@@ -583,11 +583,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798677185,
-        "narHash": "sha256-hmbGbWIUsRux6OyiEgq0t0WzLQEBGwewaPxxflcoq/o=",
+        "lastModified": 1798909667,
+        "narHash": "sha256-vWCR+6/738LSAJEGyvauyxEHuOl+XfeLnKb0ZDqoCiQ=",
         "owner": "Malix-Labs",
         "repo": "Gemini-Web_Sync",
-        "rev": "822753a2e477890f979559266f7485545fb33e4e",
+        "rev": "f394e80f7724a41ba997ccf7468dd06f5b7534d1",
         "type": "github"
       },
       "original": {
