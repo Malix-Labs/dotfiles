@@ -34,6 +34,38 @@ in
       statements = "\${concat([\"set compute-core quota standard-a1-core-count to 2 in tenancy where request.region = ${region}\", \"set compute-memory quota standard-a1-memory-count to 12 in tenancy where request.region = ${region}\", \"set compute-core quota standard-e2-micro-core-count to 2 in tenancy where request.region = ${region}\", \"set block-storage quota total-storage-gb to 200 in tenancy where request.region = ${region}\"], [for r in local.non_home_regions : \"zero compute-core quotas in tenancy where request.region = \${r}\"], [for r in local.non_home_regions : \"zero block-storage quotas in tenancy where request.region = \${r}\"])}";
     };
 
+    # Monthly EUR 1.00 budget (minimum allowed by OCI) with alerts at €0.01 actual and €1.00 forecasted
+    oci_budget_budget.always_free = {
+      compartment_id = tenancyOcid;
+      display_name = "Always_Free";
+      amount = 1;
+      reset_period = "MONTHLY";
+      target_type = "COMPARTMENT";
+      targets = [ tenancyOcid ];
+    };
+
+    oci_budget_alert_rule = {
+      actual_1pct = {
+        budget_id = "\${oci_budget_budget.always_free.id}";
+        display_name = "actual-1pct";
+        type = "ACTUAL";
+        threshold = 1;
+        threshold_type = "PERCENTAGE";
+        recipients = "alixbrunetcontact@gmail.com";
+        message = "OCI Always Free tenancy accrued non-zero actual spend (>= 1% of EUR 1.00 budget).";
+      };
+
+      forecast_100pct = {
+        budget_id = "\${oci_budget_budget.always_free.id}";
+        display_name = "forecast-100pct";
+        type = "FORECAST";
+        threshold = 100;
+        threshold_type = "PERCENTAGE";
+        recipients = "alixbrunetcontact@gmail.com";
+        message = "OCI Always Free tenancy forecasted spend reached EUR 1.00 budget.";
+      };
+    };
+
     oci_core_vcn.main = {
       compartment_id = tenancyOcid;
       cidr_blocks = [ "10.0.0.0/16" ];
