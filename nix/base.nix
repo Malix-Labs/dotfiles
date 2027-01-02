@@ -135,13 +135,20 @@ in
   };
 
   systemd = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+    oomd.enable = lib.mkDefault true;
     coredump.settings.Coredump = {
       Storage = lib.mkDefault "none";
     };
-    services.nix-daemon.serviceConfig = {
-      CPUWeight = lib.mkDefault 20;
-      IOWeight = lib.mkDefault 20;
-      MemoryHigh = lib.mkDefault "80%";
+    services = {
+      nix-daemon.serviceConfig = {
+        CPUWeight = lib.mkDefault 20;
+        IOWeight = lib.mkDefault 20;
+        MemoryHigh = lib.mkDefault "80%";
+      };
+      sshd.restartIfChanged = lib.mkDefault false;
+      tailscaled = lib.mkIf config.services.tailscale.enable {
+        restartIfChanged = lib.mkDefault false;
+      };
     };
   };
 }
