@@ -90,11 +90,6 @@ rec # to pass `nixConfig` as an argument
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    terranix = {
-      url = "github:terranix/terranix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     nixos-oracle-cloud-image = {
       url = "github:Malix-Labs/NixOS_Oracle-Cloud-Image";
       inputs = {
@@ -248,22 +243,14 @@ rec # to pass `nixConfig` as an argument
             }
             // (
               let
-                mkOciConfig =
-                  stack:
-                  inputs.terranix.lib.terranixConfiguration {
-                    inherit (pkgs.stdenv.hostPlatform) system;
-                    extraArgs = {
-                      inherit ssh;
-                      inherit (inputs) nixos-oracle-cloud-image;
-                    };
-                    modules = [ ./infra/oci/${stack} ];
-                  };
-                oci-foundation-config = mkOciConfig "foundation";
-                oci-compute-config = mkOciConfig "compute";
+                ociSharedVars = pkgs.writeText "nix.auto.tfvars.json" (
+                  builtins.toJSON {
+                    ssh_public_key = ssh.identities.master;
+                  }
+                );
                 ociTofu = pkgs.opentofu.withPlugins (p: [ p.oracle_oci ]);
               in
               {
-                inherit oci-foundation-config oci-compute-config;
                 oci = pkgs.writeShellApplication {
                   name = "oci";
                   runtimeInputs = [
@@ -274,12 +261,7 @@ rec # to pass `nixConfig` as an argument
                     oci_root="''${OCI_DIR:-infra/oci}"
                     stack="''${1:-}"
                     case "$stack" in
-                      foundation)
-                        cfg="${oci-foundation-config}"
-                        shift
-                        ;;
-                      compute)
-                        cfg="${oci-compute-config}"
+                      foundation | compute)
                         shift
                         ;;
                       *)
@@ -288,10 +270,14 @@ rec # to pass `nixConfig` as an argument
                         ;;
                     esac
                     stack_dir="$oci_root/$stack"
-                    mkdir -p "$stack_dir"
-                    cp -f "$cfg" "$stack_dir/config.tf.json"
-                    chmod 644 "$stack_dir/config.tf.json"
-                    unset TF_CLI_CONFIG_FILE TOFU_CLI_CONFIG_FILE
+                    if [ "$stack" = "foundation" ]; then
+                      mkdir -p "$stack_dir/.nix-modules"
+                      ln -sfn "${inputs.nixos-oracle-cloud-image}/modules/community-publisher" "$stack_dir/.nix-modules/community-publisher"
+                    else
+                      cp -f "${ociSharedVars}" "$stack_dir/nix.auto.tfvars.json"
+                      chmod 644 "$stack_dir/nix.auto.tfvars.json"
+                    fi
+                    unset TF_CLI_CONFIG_FILE TOFU_CLI_CONFIG_FILE TF_PLUGIN_CACHE_DIR
                     if [ "''${1:-}" = "init" ]; then
                       rm -f "$stack_dir/.terraform.lock.hcl"
                     fi
@@ -309,6 +295,10 @@ rec # to pass `nixConfig` as an argument
                     done <<< "$r2_env"
                     unset r2_env
                     export TF_VAR_private_key TF_VAR_state_passphrase
+                    if [ "''${1:-}" = "init" ]; then
+                      shift
+                      exec tofu -chdir="$stack_dir" init -backend-config=../backend.hcl "$@"
+                    fi
                     exec tofu -chdir="$stack_dir" "$@"
                   '';
                 };

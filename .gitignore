@@ -23,7 +23,8 @@ id_dsa
 # OpenTofu / Terraform
 .terraform/
 .terraform.lock.hcl
-config.tf.json
+.nix-modules/
+*.auto.tfvars.json
 *.tfstate
 *.tfstate.*
 *.tfvars
