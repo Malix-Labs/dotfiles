@@ -35,8 +35,6 @@ jobs:
           WEBHOOK_URL: ${{ secrets.GEMINI_TASKS_WEBHOOK_URL }}
           WEBHOOK_SECRET: ${{ secrets.GEMINI_TASKS_WEBHOOK_SECRET }}
           REPO_NAME: ${{ github.repository }}
-          PATH_PREFIX: "agents/"
-          EVENT_NAME: ${{ github.event_name }}
           OLD_SHA: ${{ github.event.before || '' }}
           NEW_SHA: ${{ github.event.after || github.sha }}
         run: nix run .#notify-gemini-skills
