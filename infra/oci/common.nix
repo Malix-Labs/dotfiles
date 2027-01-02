@@ -10,7 +10,7 @@ in
     required_version = ">= 1.10.0";
     required_providers.oci = {
       source = "oracle/oci";
-      version = ">= 6.0.0";
+      version = "~> 10.0";
     };
 
     backend.s3 = {
