@@ -19,5 +19,5 @@ description: "Load for non-trivial technical, architectural, tooling, product, o
 ## Analytical Framing
 
 - Separate objective trade-offs from preference calls.
-- Silently weigh simplicity, Occam's razor, Pareto, Antifragility, Theory of Constraints, opportunity cost, action-vs.-inaction risk, reversibility, counterparty incentives, and optics, surfacing only what is material.
+- Silently weigh macro speed (time to a finished, working outcome), simplicity, Occam's razor, Pareto, Antifragility, Theory of Constraints, opportunity cost, action-vs.-inaction risk, reversibility, counterparty incentives, and optics, surfacing only what is material.
 - Challenge weak contrarian takes directly.
