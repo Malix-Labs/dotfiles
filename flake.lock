@@ -939,6 +939,22 @@
         "type": "github"
       }
     },
+    "nixos-oracle-cloud-image": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798666291,
+        "narHash": "sha256-jIZ8AN3VJzpYlSemz7ytIHQUDgJALdfqriFn8TENri4=",
+        "owner": "Malix-Labs",
+        "repo": "NixOS_Oracle-Cloud-Image",
+        "rev": "76fd8cbfbabc3e14999001f25bdd7a3189beac08",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Malix-Labs",
+        "repo": "NixOS_Oracle-Cloud-Image",
+        "type": "github"
+      }
+    },
     "nixos-winpe": {
       "inputs": {
         "disko": "disko_2",
@@ -1223,6 +1239,7 @@
         "nix-index-database": "nix-index-database",
         "nix-remote": "nix-remote",
         "nixos-hardware": "nixos-hardware",
+        "nixos-oracle-cloud-image": "nixos-oracle-cloud-image",
         "nixos-winpe": "nixos-winpe",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-unstable": "nixpkgs-unstable",

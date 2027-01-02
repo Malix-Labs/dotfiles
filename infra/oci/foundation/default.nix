@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, nixos-oracle-cloud-image, ... }:
 let
   tenancyOcid = config.provider.oci.tenancy_ocid;
   region = config.provider.oci.region;
@@ -20,7 +20,7 @@ in
 
   # Reusable Marketplace Community Applications IAM policy + temporary staging bucket
   module.community_publisher = {
-    source = "github.com/Malix-Labs/NixOS_Oracle-Cloud-Image//modules/community-publisher";
+    source = "${nixos-oracle-cloud-image}/modules/community-publisher";
     tenancy_id = tenancyOcid;
     compartment_id = tenancyOcid;
   };

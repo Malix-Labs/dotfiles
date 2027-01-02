@@ -95,6 +95,11 @@ rec # to pass `nixConfig` as an argument
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    nixos-oracle-cloud-image = {
+      url = "github:Malix-Labs/NixOS_Oracle-Cloud-Image";
+      flake = false;
+    };
+
     impermanence = {
       url = "github:nix-community/impermanence";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -243,7 +248,10 @@ rec # to pass `nixConfig` as an argument
                   stack:
                   inputs.terranix.lib.terranixConfiguration {
                     inherit (pkgs.stdenv.hostPlatform) system;
-                    extraArgs = { inherit ssh; };
+                    extraArgs = {
+                      inherit ssh;
+                      inherit (inputs) nixos-oracle-cloud-image;
+                    };
                     modules = [ ./infra/oci/${stack} ];
                   };
                 oci-foundation-config = mkOciConfig "foundation";
@@ -279,6 +287,10 @@ rec # to pass `nixConfig` as an argument
                     mkdir -p "$stack_dir"
                     cp -f "$cfg" "$stack_dir/config.tf.json"
                     chmod 644 "$stack_dir/config.tf.json"
+                    unset TF_CLI_CONFIG_FILE TOFU_CLI_CONFIG_FILE
+                    if [ "''${1:-}" = "init" ]; then
+                      rm -f "$stack_dir/.terraform.lock.hcl"
+                    fi
                     if [ "''${1:-}" = "validate" ] || [ "''${1:-}" = "fmt" ] || [ "''${1:-} ''${2:-}" = "init -backend=false" ]; then
                       TF_VAR_state_passphrase="''${TF_VAR_state_passphrase:-validation-only-dummy-passphrase-not-secret}"
                       export TF_VAR_state_passphrase
