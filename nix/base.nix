@@ -20,7 +20,7 @@ let
     };
     stable = {
       flake = nixpkgs-stable;
-      branch = "nixos-26.05";
+      branch = "nixos-26.11";
     };
   };
 
